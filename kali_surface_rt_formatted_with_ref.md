@@ -123,44 +123,83 @@ source ~/.xprofile
 
 **Félicitations ! Vous avez maintenant installé et configuré Kali Linux sur votre Surface RT.**
 
+Soutenez le projet
+Passionné par la technologie depuis mon enfance, j’ai une vraie fascination pour tout ce qui touche au logiciel et au matériel, explorant sans cesse les nouvelles innovations. Si vous avez trouvé ce guide utile et souhaitez soutenir le projet, tout don serait grandement apprécié ! Votre soutien m’aide à continuer à créer du contenu, à améliorer les guides et à soutenir mes études.
+
+Soutenez Yassine Aouad :
+- https://ko-fi.com/yassine_aud
+- http://paypal.me/yassineaud
+
+Merci pour votre générosité et votre soutien !
+
 ---
 
 # 2. Message 2 — Retour d’expérience par French_Cricket
 
 ## 2.1 Adaptations du processus
 ### Étape 1 — Réinitialisation
-Retour à configuration d'origine.
+Réinitialiser la tablette à sa configuration d'origine (ressource : site Web de Microsoft)
 
 ### Étape 2 — Jailbreak
-Utilisation de Golden Keys / Yahallo.
+- J'ai modifié votre processus, car sur ma Surface RT32, le démarrage en aval UEFI est instable.
+- J'ai donc utilisé le jailbreak classique (Golden Keys / Yahallo)
 
 ### Étape 3 — Préparation micro-SD
-Gravez l’image sur une micro‑SD, démarrez sur clé USB, puis copiez vers eMMC.
+- Ici, je n'utilise pas de câble USB, car la vérification en écriture avec RaspBerry Pi Imager plante.
+- Donc : j'ai gravé votre image sur une carte SD et je démarre à partir d'une clé USB pour copier le système sur l'emmc de la Surface.
 
 ### Étape 4 — Préparation clé USB
-Ajoutez `usb-linux-boot.zip` et le kernel modifié. Modifiez `startup.nsh` :
+- J'ai gravé une image Pi OS (Raspberry Pi OS (32-BIT)) sur une clé USB à l'aide de RaspBerry Pi Imager.
+- J'ai ajouté le contenu des archives usb-linux-boot.zip et surface-rt-X.X-kernel-inc-modules (ressource : https://openrt.gitbook.io/open-surfacert/surface-rt/linux) à la clé USB.
+- J'ai modifié le `startup.nsh` en changeant `root=/dev/mmcblk1p2` en `root=/dev/sda2` et j'ai ajouté `rootwait` en raison de la lenteur du support. :
 ```
 root=/dev/sda2
 rootwait
 ```
 
-### Étape 5 — Premier démarrage Raspberry Pi OS
-Démarrage minimal.
+### Étape 5 — Premier démarrage Raspberry Pi OS depuis une clé USB
+Démarrage minimal, pas de connexion wifi, pas de mises à jour.
 
-### Étape 6 — Installation
-Copiez la micro-SD vers l’eMMC via « SD Card Copier ».
+### Étape 6 — Remplacez Windows RT par Kali Linux
+- Redémarrez à partir d'une clé USB, avec la carte SD insérée
+- Transfert du système avec 'SD Card Copier' de la carte SD vers emmc
+- Redémarrez sans clé USB, et ça marche !
 
 ## 2.2 Passage du système en français
+- Ouvrez RootTerminalEmulator
+- Entrez la commande suivante :
+  - dpkg-reconfigure les locales
+  - décochez la langue par défaut (en_US.UTF-8) (utilisez les flèches et l'espace pour sélectionner)
+  - sélectionnez la langue dans la liste
+  - Confirmer
+  - parmi les choix proposés, confirmez la langue (ex : fr_FR.UTF-8 pour le français)
+- tapez les commandes :
+  - export LANG=fr_FR.UTF-8
+- relancer dpkg-reconfigure locales
+- Les textes sont désormais en français
+- revalider les choix
+- tapez la commande :
+  - init 6 (cela force un redémarrage immédiat)
+- ouvrir une session après le redémarrage
+- ouvrir un terminal
+- tapez la commande :
+  - sudo dpkg-reconfigure locales
+  - encore une fois, sélectionnez la langue
+  - valider les choix
+- redémarrer
+
 ```
 dpkg-reconfigure locales
 export LANG=fr_FR.UTF-8
 init 6
 ```
 
-### Installer LibreOffice FR
+### Changer la langue de LibreOffice en français
 ```
 sudo apt install libreoffice-l10n-fr
 ```
+
+Quoi qu'il en soit, *merci* pour votre travail !
 
 ---
 
